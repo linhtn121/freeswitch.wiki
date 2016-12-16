@@ -1,0 +1,23 @@
+
+Network topology:
+
+New_System - > Freeswitch -> Old_System
+
+1. Firewall:
+
+-A INPUT -s ip_new_system/32 -j ACCEPT
+-A INPUT -s ip_old_system/32 -j ACCEPT
+-A INPUT -s ip_rtp_engine/32 -j ACCEPT
+
+2. Config Sip profile:
+
+a. for_new_system_profile:
+
+<gateways>
+    <X-PRE-PROCESS cmd="include" data="new_system/*.xml"/>
+</gateways>
+
+<settings>
+    <param name="sip-port" value=>"5070"/>
+</settings>
+
